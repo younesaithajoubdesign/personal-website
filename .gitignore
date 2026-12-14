@@ -1,0 +1,23 @@
+# Dépendances et builds
+node_modules/
+dist/
+
+# Secrets — ne jamais commiter
+.env
+.env.local
+cms/.env
+
+# Logs
+*.log
+cms/storage/logs/*
+!cms/storage/logs/.gitkeep
+!cms/storage/logs/.htaccess
+
+# Système / éditeurs
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Ancien backend Laravel (abandonné au profit de cms/ en PHP natif) — à supprimer
+backend/

@@ -1,0 +1,21 @@
+{
+  "slug": "tifaout-water",
+  "title": "Tifaout water PWA",
+  "summary": "A progressive web app to record and follow village water consumption for a local association.",
+  "cover": {
+    "alt": "Tifaout PWA screens"
+  },
+  "role": "",
+  "year": "",
+  "context": "",
+  "tools": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "text",
+      "data": {
+        "text": "Étude de cas à rédiger depuis le CMS."
+      }
+    }
+  ]
+}

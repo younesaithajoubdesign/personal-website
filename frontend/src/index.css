@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens — source unique de vérité pour le front.
+ * Les mêmes valeurs sont gérées dans le CMS (Design system) et publiées dans
+ * content/site.json ; à terme elles pourront être injectées en variables CSS.
+ */
+@theme {
+  /* On retire la palette Tailwind par défaut : seules nos couleurs existent. */
+  --color-*: initial;
+
+  --color-blue: #2855ff;
+  --color-yellow: #ffe13b;
+  --color-pink: #ffb7b7;
+  --color-white: #f5f3ee; /* fond du site (blanc cassé) */
+  --color-black: #1d1e21; /* texte principal */
+  --color-orange: #ff7043;
+  --color-green: #3cdabe;
+  --color-paper: #ffffff; /* cartes et surfaces sur le fond blanc cassé */
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Échelle typographique éditoriale */
+  --text-display: clamp(3.5rem, 2rem + 6vw, 6.5rem);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.03em;
+  --text-title: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  --text-title--line-height: 1.15;
+
+  --radius-card: 0.75rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-black antialiased;
+  }
+
+  /* Focus clavier visible partout : l'accessibilité fait partie du portfolio. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-blue;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}

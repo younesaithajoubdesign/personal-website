@@ -1,0 +1,33 @@
+# Déploie le dossier cms/ sur InfinityFree par FTP à chaque push sur main qui modifie cms/.
+# Secrets à créer dans GitHub → Settings → Secrets and variables → Actions :
+#   FTP_SERVER (ex. ftpupload.net), FTP_USERNAME (ex. if0_12345678), FTP_PASSWORD
+name: Deploy CMS (InfinityFree)
+
+on:
+  push:
+    branches: [main]
+    paths: ['cms/**']
+  workflow_dispatch:
+
+concurrency: deploy-cms
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./cms/
+          server-dir: /htdocs/
+          # Le .env de production est envoyé une seule fois à la main et ne doit jamais être écrasé.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .env
+            .env.example
+            storage/logs/*.log
+            tools/**

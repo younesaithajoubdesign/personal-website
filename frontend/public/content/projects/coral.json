@@ -1,0 +1,21 @@
+{
+  "slug": "coral",
+  "title": "Coral",
+  "summary": "A student flat-sharing web app for Morocco: find a room, a roommate, and live together better.",
+  "cover": {
+    "alt": "Coral app on a phone"
+  },
+  "role": "",
+  "year": "",
+  "context": "",
+  "tools": [],
+  "blocks": [
+    {
+      "id": "b1",
+      "type": "text",
+      "data": {
+        "text": "Étude de cas à rédiger depuis le CMS."
+      }
+    }
+  ]
+}

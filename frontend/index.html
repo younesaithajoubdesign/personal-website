@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Younes Ait Hajoub — future human-computer interaction designer. Projects, works and articles." />
+    <meta name="theme-color" content="#F5F3EE" />
+    <title>Younes Ait Hajoub — HCI designer</title>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Formulaire statique pour que Netlify Forms détecte le formulaire de contact (rendu par React). -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <input type="text" name="subject" />
+      <textarea name="message"></textarea>
+      <input name="bot-field" />
+    </form>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "slug": "web-accessibility-basics",
+  "title": "Web accessibility: the basics everyone should apply",
+  "excerpt": "Contrasts, alternative texts, hierarchical headings, keyboard navigation: the fundamentals of accessibility.",
+  "publishedAt": "2026-11-05",
+  "blocks": [
+    { "id": "a1", "type": "text", "data": { "text": "Article d'exemple. Il sera écrit dans l'éditeur d'articles du CMS." } },
+    { "id": "a2", "type": "list", "data": { "items": ["Contrast", "Alternative text", "Heading hierarchy", "Keyboard navigation"] } }
+  ]
+}
