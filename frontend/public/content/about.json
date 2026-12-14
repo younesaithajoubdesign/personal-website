@@ -1,38 +1,93 @@
 {
-  "intro": "Student in Arts & Design at ENSAD, I create visual experiences that blend form and function. From code to image, I work on web, graphic, and 3D projects with one conviction — that good design is the kind you don't notice, but feel.",
-  "skillsTitle": "Four disciplines, one idea",
-  "disciplines": [
-    { "title": "Web development", "items": ["Front-end", "Back-end", "Databases"] },
-    { "title": "UX / UI design", "items": ["User research", "Wireframing", "Prototyping"] },
-    { "title": "Digital design", "items": ["Visual identity", "3D", "Motion"] }
-  ],
-  "tools": [
-    { "title": "Web", "items": ["HTML", "CSS", "JavaScript", "PHP", "MySQL", "React", "Laravel"] },
-    { "title": "Design", "items": ["Figma", "Affinity"] },
-    { "title": "3D & Editing", "items": ["Blender"] }
-  ],
-  "experience": [
-    {
-      "period": "2022 — Present",
-      "title": "Graphic Designer (Freelance)",
-      "points": [
-        "Graphic design projects: logos, posters, vector illustrations and infographics.",
-        "Dynamic content: animations, “cartoon” profiles and visuals for social media.",
-        "Autonomous client relationship management and compliance with project specifications."
-      ]
-    },
-    {
-      "period": "June 2025 (1 month)",
-      "title": "Internship at IMPELAB",
-      "points": [
-        "Visual identity: graphic charter translated into 5 logos for specialized departments.",
-        "Social media: strategic LinkedIn carousel for the laboratory's institutional communication."
-      ]
-    }
-  ],
-  "studies": [
-    { "period": "Now", "title": "Graphic & interactive design", "school": "ENSAD — Université Hassan II, Casablanca" },
-    { "period": "", "title": "Bac+2 Multimédia et Conception Web", "school": "" }
-  ],
-  "softSkills": ["Autonomy", "Client communication", "Teamwork"]
+    "intro": "Student in Arts & Design at ENSAD, I create visual experiences that blend form and function. From code to image, I work on web, graphic, and 3D projects with one conviction — that good design is the kind you don't notice, but feel.",
+    "skillsTitle": "Four disciplines, one idea",
+    "disciplines": [
+        {
+            "title": "Web development",
+            "items": [
+                "Front-end",
+                "Back-end",
+                "Databases"
+            ]
+        },
+        {
+            "title": "UX / UI design",
+            "items": [
+                "User research",
+                "Wireframing",
+                "Prototyping"
+            ]
+        },
+        {
+            "title": "Digital design",
+            "items": [
+                "Visual identity",
+                "3D",
+                "Motion"
+            ]
+        }
+    ],
+    "tools": [
+        {
+            "title": "Web",
+            "items": [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "PHP",
+                "MySQL",
+                "React",
+                "Laravel"
+            ]
+        },
+        {
+            "title": "Design",
+            "items": [
+                "Figma",
+                "Affinity"
+            ]
+        },
+        {
+            "title": "3D & Editing",
+            "items": [
+                "Blender"
+            ]
+        }
+    ],
+    "experience": [
+        {
+            "period": "2022 — Present",
+            "title": "Graphic Designer (Freelance)",
+            "points": [
+                "Graphic design projects: logos, posters, vector illustrations and infographics.",
+                "Dynamic content: animations, “cartoon” profiles and visuals for social media.",
+                "Autonomous client relationship management and compliance with project specifications."
+            ]
+        },
+        {
+            "period": "June 2025 (1 month)",
+            "title": "Internship at IMPELAB",
+            "points": [
+                "Visual identity: graphic charter translated into 5 logos for specialized departments.",
+                "Social media: strategic LinkedIn carousel for the laboratory's institutional communication."
+            ]
+        }
+    ],
+    "studies": [
+        {
+            "period": "Now",
+            "title": "Graphic & interactive design",
+            "school": "ENSAD — Université Hassan II, Casablanca"
+        },
+        {
+            "period": "",
+            "title": "Bac+2 Multimédia et Conception Web",
+            "school": ""
+        }
+    ],
+    "softSkills": [
+        "Autonomy",
+        "Client communication",
+        "Teamwork"
+    ]
 }

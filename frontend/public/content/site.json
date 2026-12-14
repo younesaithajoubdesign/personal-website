@@ -1,25 +1,45 @@
 {
-  "_comment": "Contenu d'exemple. Ces fichiers seront générés par le CMS à chaque publication.",
-  "generatedAt": "2026-12-14T12:00:00Z",
-  "owner": {
-    "name": "Younes Ait Hajoub",
-    "role": "Future human-computer interaction designer",
-    "email": "",
-    "location": "Casablanca · Mohammedia, Morocco"
-  },
-  "socials": [
-    { "label": "LinkedIn", "url": "https://www.linkedin.com/" },
-    { "label": "GitHub", "url": "https://github.com/" }
-  ],
-  "home": {
-    "hero": {
-      "greeting": "Hello",
-      "tagline": "I am Younes, future human-computer interaction designer.",
-      "portrait": { "alt": "Portrait of Younes Ait Hajoub" }
+    "generatedAt": "2026-12-14T23:02:10+00:00",
+    "owner": {
+        "name": "Younes Ait Hajoub",
+        "role": "Future human-computer interaction designer",
+        "email": "",
+        "location": "Casablanca · Mohammedia, Morocco"
     },
-    "intro": {
-      "text": "Student in Arts & Design at ENSAD, I create visual experiences that blend form and function. From code to image, I work on web, graphic and 3D projects with one conviction — that good design is the kind you don't notice, but feel.",
-      "photo": { "alt": "Younes Ait Hajoub" }
+    "socials": [
+        {
+            "label": "LinkedIn",
+            "url": "https://www.linkedin.com/"
+        },
+        {
+            "label": "GitHub",
+            "url": "https://github.com/"
+        }
+    ],
+    "home": {
+        "hero": {
+            "greeting": "Hello",
+            "tagline": "I am Younes, future human-computer interaction designer.",
+            "portrait": {
+                "alt": "Portrait of Younes Ait Hajoub"
+            }
+        },
+        "intro": {
+            "text": "Student in Arts & Design at ENSAD, I create visual experiences that blend form and function. From code to image, I work on web, graphic and 3D projects with one conviction — that good design is the kind you don't notice, but feel.",
+            "photo": {
+                "alt": "Younes Ait Hajoub"
+            }
+        }
+    },
+    "designTokens": {
+        "colors": {
+            "blue": "#2855FF",
+            "yellow": "#FFE13B",
+            "pink": "#FFB7B7",
+            "white": "#F5F3EE",
+            "black": "#1D1E21",
+            "orange": "#FF7043",
+            "green": "#3CDABE"
+        }
     }
-  }
 }

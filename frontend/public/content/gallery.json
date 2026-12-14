@@ -1,13 +1,17 @@
 {
-  "categories": [
-    { "slug": "graphic", "label": "Graphic Design" },
-    { "slug": "3d", "label": "3D" },
-    { "slug": "ux-ui", "label": "UX/UI Design" }
-  ],
-  "items": [
-    { "id": "amazigh-scene", "title": "Traditional Amazigh Scene", "type": "3d", "typeLabel": "3D", "ratio": "aspect-square", "image": { "alt": "Isometric 3D Amazigh living room" } },
-    { "id": "moto-classique", "title": "Moto Classique", "type": "graphic", "typeLabel": "Graphic Design", "ratio": "aspect-square", "image": { "alt": "Motorcycle poster" } },
-    { "id": "dar-zellij", "title": "Dar Zellij", "type": "ux-ui", "typeLabel": "UX/UI Design", "ratio": "aspect-[1/2]", "image": { "alt": "Restaurant landing page" } },
-    { "id": "speed-campaign", "title": "Road safety campaign", "type": "graphic", "typeLabel": "Graphic Design", "ratio": "aspect-[5/7]", "image": { "alt": "Speedometer poster" } }
-  ]
+    "categories": [
+        {
+            "slug": "graphic",
+            "label": "Graphic Design"
+        },
+        {
+            "slug": "3d",
+            "label": "3D"
+        },
+        {
+            "slug": "ux-ui",
+            "label": "UX/UI Design"
+        }
+    ],
+    "items": []
 }

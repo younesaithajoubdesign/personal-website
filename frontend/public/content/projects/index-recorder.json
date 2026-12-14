@@ -1,0 +1,60 @@
+{
+    "slug": "index-recorder",
+    "title": "Index recorder",
+    "summary": "",
+    "role": "Designer UX/UI",
+    "year": "2025",
+    "context": "Freelancing",
+    "tools": [
+        "Figma",
+        "React"
+    ],
+    "cover": {
+        "publicId": "https://res.cloudinary.com/c6efwuct/image/upload/v1797288485/sample.jpg",
+        "alt": "Index recorder"
+    },
+    "blocks": [
+        {
+            "id": "b633adeb7",
+            "type": "heading",
+            "data": {
+                "text": "Index recorder",
+                "level": null
+            }
+        },
+        {
+            "id": "ba0070b1e",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "https://res.cloudinary.com/c6efwuct/image/upload/v1797288485/sample.jpg",
+                    "alt": ""
+                },
+                "caption": ""
+            }
+        },
+        {
+            "id": "b9406f346",
+            "type": "empathyMap",
+            "data": {
+                "subject": "Hello",
+                "says": [
+                    "hello",
+                    "world"
+                ],
+                "thinks": [
+                    "hello",
+                    "world"
+                ],
+                "does": [
+                    "hello",
+                    "world"
+                ],
+                "feels": [
+                    "hello",
+                    "world"
+                ]
+            }
+        }
+    ]
+}
