@@ -95,9 +95,22 @@ export default function Header() {
       </nav>
 
       <div className="flex items-center gap-3">
-        <ButtonLink to={ROUTES.contact} size="sm" className="hidden md:inline-flex">
-          Let’s talk <span className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1">→</span>
-        </ButtonLink>
+        <ButtonLink 
+  to={ROUTES.contact} 
+  size="sm" 
+  className="group relative hidden md:inline-flex items-center justify-center"
+>
+  {/* Label: Starts centered, glides slightly left on hover */}
+  <span className="transition-transform duration-200 ease-out group-hover:-translate-x-2.5">
+    Let’s talk
+  </span>
+  
+  {/* Icon: Hidden at first, glides in from the left into its spot */}
+  <span className="pointer-events-none absolute right-3.5 inline-flex h-4 w-4 -translate-x-1.5 items-center justify-center opacity-0 transition-all duration-200 ease-out group-hover:translate-x-0 group-hover:opacity-100">
+    →
+  </span>
+</ButtonLink>
+
         <button
           type="button"
           className="rounded-md px-2 py-1 md:hidden"
