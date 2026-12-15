@@ -95,28 +95,9 @@ export default function Header() {
       </nav>
 
       <div className="flex items-center gap-3">
-        <ButtonLink 
-  to={ROUTES.contact} 
-  size="sm" 
-  className="group hidden md:inline-grid place-items-center"
->
-  {/* 1. Invisible spacer: Locks the button's exact width to fit [Text + Gap + Icon] */}
-  <span aria-hidden="true" className="invisible col-start-1 row-start-1 inline-flex items-center">
-    <span>Let’s talk</span>
-    <span className="h-4 w-4">→</span>
-  </span>
-
-  {/* 2. Visible layer: Centered at rest, glides left on hover */}
-  <span className="col-start-1 row-start-1 inline-flex items-center translate-x-3 transition-transform duration-200 ease-out group-hover:translate-x-0">
-    <span>Let’s talk</span>
-    
-    {/* Arrow slides in from the left and fades in on hover */}
-    <span className="inline-flex h-4 w-4 -translate-x-2 items-center justify-center opacity-0 transition-all duration-200 ease-out group-hover:translate-x-0 group-hover:opacity-100">
-      →
-    </span>
-  </span>
-</ButtonLink>
-
+        <ButtonLink to={ROUTES.contact} size="sm" className="hidden md:inline-flex">
+          Let’s talk
+        </ButtonLink>
         <button
           type="button"
           className="rounded-md px-2 py-1 md:hidden"
