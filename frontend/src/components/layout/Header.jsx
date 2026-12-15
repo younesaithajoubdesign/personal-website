@@ -107,7 +107,7 @@ export default function Header() {
   </span>
 
   {/* 2. Visible layer: Centered at rest, glides left on hover */}
-  <span className="col-start-1 row-start-1 inline-flex items-center gap-2 translate-x-3 transition-transform duration-200 ease-out group-hover:translate-x-0">
+  <span className="col-start-1 row-start-1 inline-flex items-center translate-x-3 transition-transform duration-200 ease-out group-hover:translate-x-0">
     <span>Let’s talk</span>
     
     {/* Arrow slides in from the left and fades in on hover */}
