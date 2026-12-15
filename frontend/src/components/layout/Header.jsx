@@ -101,7 +101,7 @@ export default function Header() {
   className="group hidden md:inline-grid place-items-center"
 >
   {/* 1. Invisible spacer: Locks the button's exact width to fit [Text + Gap + Icon] */}
-  <span aria-hidden="true" className="invisible col-start-1 row-start-1 inline-flex items-center gap-2">
+  <span aria-hidden="true" className="invisible col-start-1 row-start-1 inline-flex items-center">
     <span>Let’s talk</span>
     <span className="h-4 w-4">→</span>
   </span>
