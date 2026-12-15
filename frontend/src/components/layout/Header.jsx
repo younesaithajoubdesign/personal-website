@@ -96,7 +96,7 @@ export default function Header() {
 
       <div className="flex items-center gap-3">
         <ButtonLink to={ROUTES.contact} size="sm" className="hidden md:inline-flex">
-          Let’s talk <span>→</span>
+          Let’s talk <span className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1">→</span>
         </ButtonLink>
         <button
           type="button"
