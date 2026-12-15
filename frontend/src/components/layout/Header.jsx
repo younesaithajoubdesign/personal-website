@@ -98,13 +98,20 @@ export default function Header() {
         <ButtonLink 
   to={ROUTES.contact} 
   size="sm" 
-  className="group hidden md:inline-flex items-center justify-center"
+  className="group hidden md:inline-grid place-items-center"
 >
-  <span className="inline-flex items-center">
+  {/* 1. Invisible spacer: Locks the button's exact width to fit [Text + Gap + Icon] */}
+  <span aria-hidden="true" className="invisible col-start-1 row-start-1 inline-flex items-center gap-2">
+    <span>Let’s talk</span>
+    <span className="h-4 w-4">→</span>
+  </span>
+
+  {/* 2. Visible layer: Centered at rest, glides left on hover */}
+  <span className="col-start-1 row-start-1 inline-flex items-center gap-2 translate-x-3 transition-transform duration-200 ease-out group-hover:translate-x-0">
     <span>Let’s talk</span>
     
-    {/* -mr-4 cancels the icon's width so "Let's talk" stays dead-center at rest */}
-    <span className="pointer-events-none ml-1.5 -mr-4 inline-flex h-4 w-4 -translate-x-2 items-center justify-center opacity-0 transition-all duration-200 ease-out group-hover:mr-0 group-hover:translate-x-0 group-hover:opacity-100">
+    {/* Arrow slides in from the left and fades in on hover */}
+    <span className="inline-flex h-4 w-4 -translate-x-2 items-center justify-center opacity-0 transition-all duration-200 ease-out group-hover:translate-x-0 group-hover:opacity-100">
       →
     </span>
   </span>
