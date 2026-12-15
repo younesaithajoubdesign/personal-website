@@ -1,9 +1,9 @@
 import { Link } from 'react-router'
 
 const VARIANTS = {
-  primary: 'bg-black text-white hover:bg-black/85',
+  primary: 'bg-black text-white hover:bg-black/90',
   secondary: 'bg-transparent text-black ring-1 ring-black/25 hover:ring-black',
-  inverse: 'bg-white text-black hover:bg-white/85',
+  inverse: 'bg-white text-black hover:bg-white/90',
 }
 const SIZES = {
   sm: 'px-3 py-1 text-sm',
