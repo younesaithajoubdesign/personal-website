@@ -15,6 +15,17 @@
     ],
     "items": [
         {
+            "slug": "aman",
+            "title": "Aman",
+            "summary": "An offline-first Progressive Web App that lets a rural water association's field employee record meter readings on a phone, replacing a paper register and double entry at the office.",
+            "category": "ux-ui",
+            "featured": false,
+            "cover": {
+                "publicId": "https://res.cloudinary.com/c6efwuct/image/upload/f_auto,q_auto/9485c9cc-c0f8-4234-9fe4-2190e7bcabf4",
+                "alt": "aman cover"
+            }
+        },
+        {
             "slug": "index-recorder",
             "title": "Index recorder",
             "summary": "",

@@ -1,0 +1,899 @@
+{
+    "slug": "aman",
+    "title": "Aman",
+    "summary": "An offline-first Progressive Web App that lets a rural water association's field employee record meter readings on a phone, replacing a paper register and double entry at the office.",
+    "role": "UX research, UI design, full-stack development",
+    "year": "2026",
+    "context": "Client project — Association Tifaout pour le développement (Boutbira, Morocco)",
+    "tools": [
+        "Paper",
+        "Figma",
+        "React",
+        "Vite",
+        "IndexedDB (Dexie)",
+        "Workbox",
+        "PHP REST API",
+        "MySQL",
+        "Netlify"
+    ],
+    "cover": {
+        "publicId": "https://res.cloudinary.com/c6efwuct/image/upload/f_auto,q_auto/9485c9cc-c0f8-4234-9fe4-2190e7bcabf4",
+        "alt": "aman cover"
+    },
+    "blocks": [
+        {
+            "id": "b1",
+            "type": "heading",
+            "data": {
+                "text": "Overview",
+                "level": 2
+            }
+        },
+        {
+            "id": "b2",
+            "type": "text",
+            "data": {
+                "text": "I designed and built a Progressive Web App that lets the field employee of a rural water association record meter readings on a phone, with or without an internet connection. It replaces a paper register and the second round of typing at the office.\n\nI led the whole project: UX research, UI design and full-stack development, connected to the association's existing PHP system. The project started on 25 June 2026 and is ongoing."
+            }
+        },
+        {
+            "id": "b3",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "The Aman app on a phone, held in front of a village in the Ourika basin"
+                },
+                "caption": "The app in its context of use"
+            }
+        },
+        {
+            "id": "b4",
+            "type": "heading",
+            "data": {
+                "text": "Context",
+                "level": 2
+            }
+        },
+        {
+            "id": "b5",
+            "type": "text",
+            "data": {
+                "text": "The Association Tifaout pour le développement is a community organization run by young people from Boutbira, a rural village in the Ourika basin, Al Haouz province, Morocco. It supplies and manages drinking water for about 500 subscribers.\n\nEvery subscriber has a meter connected to the association's network. At the start of each month, an employee reads every meter, then enters the readings into the association's PHP system. The system calculates each subscriber's monthly consumption (current index minus previous index), generates the bills, manages the subscriber list, tracks billing and produces reports."
+            }
+        },
+        {
+            "id": "b6",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "A water meter in its box in the village of Boutbira"
+                },
+                "caption": "A subscriber's water meter"
+            }
+        },
+        {
+            "id": "b7",
+            "type": "heading",
+            "data": {
+                "text": "The problem",
+                "level": 2
+            }
+        },
+        {
+            "id": "b8",
+            "type": "text",
+            "data": {
+                "text": "The readings were collected on paper and typed into the system a second time. The digital system started at the office, not in the field."
+            }
+        },
+        {
+            "id": "b9",
+            "type": "list",
+            "data": {
+                "items": [
+                    "Paper in the field: the employee wrote each index by hand in a register",
+                    "Double entry: back at the office, every reading had to be typed again into the system",
+                    "Errors: misread digits and typing mistakes could end up on a subscriber's bill",
+                    "Time: according to the employee, 100 meters take about 1 h 30, so about 7 h 30 of work for all 500, spread over two to three days, plus about one more hour of re-entry at the office"
+                ],
+                "ordered": false
+            }
+        },
+        {
+            "id": "b10",
+            "type": "text",
+            "data": {
+                "text": "The idea for an app came from the employee himself: he wanted to record readings directly on his phone and send them to the main system."
+            }
+        },
+        {
+            "id": "b11",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "A page of the paper reading register, with subscriber names blurred"
+                },
+                "caption": "The paper register the app replaces"
+            }
+        },
+        {
+            "id": "b12",
+            "type": "heading",
+            "data": {
+                "text": "User and context of use",
+                "level": 2
+            }
+        },
+        {
+            "id": "b13",
+            "type": "text",
+            "data": {
+                "text": "The app has one primary user: the employee who does both the field round and the office data entry. He is comfortable with digital tools and office software, so the challenge was the environment, not digital literacy."
+            }
+        },
+        {
+            "id": "b14",
+            "type": "heading",
+            "data": {
+                "text": "Field constraints and what they mean for the design",
+                "level": 3
+            }
+        },
+        {
+            "id": "b15",
+            "type": "list",
+            "data": {
+                "items": [
+                    "Weak or no mobile network on the round: the app must work fully offline",
+                    "Strong sun: high contrast, large and readable text",
+                    "Hands busy with pliers and keys to open meter boxes: few taps, large touch targets",
+                    "Steep terrain and scattered groups of houses: fast entry, no searching for the next subscriber"
+                ],
+                "ordered": false
+            }
+        },
+        {
+            "id": "b16",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "The employee on his round, with the pliers and keys he uses to open meter boxes"
+                },
+                "caption": "The round and the tools carried"
+            }
+        },
+        {
+            "id": "b17",
+            "type": "heading",
+            "data": {
+                "text": "Research",
+                "level": 2
+            }
+        },
+        {
+            "id": "b18",
+            "type": "text",
+            "data": {
+                "text": "I understood the task from the inside. The employee is a close family member: I observed him on the round and sometimes did the readings myself, so I experienced the constraints first-hand."
+            }
+        },
+        {
+            "id": "b19",
+            "type": "list",
+            "data": {
+                "items": [
+                    "Observation: following the round and noting each step, tool and difficulty",
+                    "Doing the task: carrying out readings myself to feel where time is lost",
+                    "Conversations: asking the employee about his needs and frustrations",
+                    "Existing system: studying the PHP system to see which data the app needs and returns"
+                ],
+                "ordered": false
+            }
+        },
+        {
+            "id": "b20",
+            "type": "text",
+            "data": {
+                "text": "This insider position gave me deep knowledge of the context, but it can also bias feedback. That is why I focus on measurable results, such as time and errors, rather than opinions.\n\nThe need, in one sentence: the employee must be able to record each reading once, directly in the field, without depending on the network."
+            }
+        },
+        {
+            "id": "b21",
+            "type": "heading",
+            "data": {
+                "text": "Design process",
+                "level": 2
+            }
+        },
+        {
+            "id": "b22",
+            "type": "list",
+            "data": {
+                "items": [
+                    "Ideas: exploring possible solutions and UX best practices for mobile data entry",
+                    "Paper sketches: quick screen layouts to test the flow before any detail",
+                    "Figma: wireframes, then the final UI",
+                    "Development: built in React and deployed on Netlify"
+                ],
+                "ordered": true
+            }
+        },
+        {
+            "id": "b23",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "Paper sketches of the recording flow"
+                },
+                "caption": "First paper sketches"
+            }
+        },
+        {
+            "id": "b24",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "Figma wireframes next to the final screens"
+                },
+                "caption": "From wireframes to final UI in Figma"
+            }
+        },
+        {
+            "id": "b25",
+            "type": "heading",
+            "data": {
+                "text": "Low-fidelity prototype: the recording screen",
+                "level": 3
+            }
+        },
+        {
+            "id": "b26",
+            "type": "text",
+            "data": {
+                "text": "I prototyped a single screen first: recording an index. It is the core task, repeated about 500 times a month, so it had to be fast and error-free before anything else was designed."
+            }
+        },
+        {
+            "id": "b27",
+            "type": "list",
+            "data": {
+                "items": [
+                    "Phone-style keypad, inspired by the Android dialer, so typing feels familiar",
+                    "The index in large bold type at the centre of the screen, as the focus of the interface",
+                    "Last month's index prefilled: the first digits rarely change, so the employee usually types only the last two, shown in light grey until replaced",
+                    "Subscriber number and name at the top, to confirm the right meter",
+                    "Four actions: clear, backspace, choose a subscriber, record"
+                ],
+                "ordered": false
+            }
+        },
+        {
+            "id": "b28",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "Low-fidelity Figma prototype of the recording screen with a phone-style keypad"
+                },
+                "caption": "Low-fi recording screen"
+            }
+        },
+        {
+            "id": "b29",
+            "type": "heading",
+            "data": {
+                "text": "Key design decisions",
+                "level": 3
+            }
+        },
+        {
+            "id": "b30",
+            "type": "list",
+            "data": {
+                "items": [
+                    "Offline-first PWA: there is no reliable network on the round, and a PWA installs from the browser with no app store",
+                    "Automatic move to the next subscriber, in house order: it follows the real path of the round, with no searching",
+                    "Previous readings shown on screen: the employee can spot an abnormal reading immediately",
+                    "Numeric keypad, large buttons, strong contrast: fast entry outdoors, in the sun, with busy hands",
+                    "Subscriber info on each screen (name, address, meter number): confirms he is at the right meter before saving"
+                ],
+                "ordered": false
+            }
+        },
+        {
+            "id": "b31",
+            "type": "heading",
+            "data": {
+                "text": "Login screen",
+                "level": 3
+            }
+        },
+        {
+            "id": "b32",
+            "type": "text",
+            "data": {
+                "text": "The app has a single user, so login had to protect the subscribers' data without slowing him down. He logs in once; the app then stays connected and keeps working offline."
+            }
+        },
+        {
+            "id": "b33",
+            "type": "list",
+            "data": {
+                "items": [
+                    "A 4-digit code, chosen by the employee in the main PHP system: he knows it by heart, so typing four digits is faster than opening the camera",
+                    "A QR code as an alternative, displayed by the main system",
+                    "The same keypad as the recording screen, so the whole app feels consistent",
+                    "Digits hidden by default, with an eye button to show them: in the village, someone may be standing next to him",
+                    "Clear states: the confirm button stays disabled until four digits are entered, and a wrong code shows an error in text, not only in colour",
+                    "A help button explaining what the app is"
+                ],
+                "ordered": false
+            }
+        },
+        {
+            "id": "b34",
+            "type": "text",
+            "data": {
+                "text": "Behind this simplicity, the app exchanges the 4-digit code for a secure token sent with every request to the main system. Usability and security don't have to compete."
+            }
+        },
+        {
+            "id": "b35",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "Four states of the login screen: empty, digits hidden, digits visible, error"
+                },
+                "caption": "Login screen states"
+            }
+        },
+        {
+            "id": "b36",
+            "type": "heading",
+            "data": {
+                "text": "Recording screen",
+                "level": 3
+            }
+        },
+        {
+            "id": "b37",
+            "type": "text",
+            "data": {
+                "text": "This is the core screen of the product: the employee uses it about 500 times per cycle, so every element has one precise role."
+            }
+        },
+        {
+            "id": "b38",
+            "type": "list",
+            "data": {
+                "items": [
+                    "Top, within eye reach: the current cycle (requested by the employee), the subscriber's number, name and address, and three cards for previous index, current index and calculated consumption; a menu opens the subscriber's details or adds a note",
+                    "Centre: the index in large type, the focus of the screen",
+                    "Bottom, within thumb reach: a custom keypad, the subscriber selector with previous and next buttons, and a large Record button as the primary action"
+                ],
+                "ordered": false
+            }
+        },
+        {
+            "id": "b39",
+            "type": "text",
+            "data": {
+                "text": "Prefilled index. Subscribers rarely use more than 50 m³ a month, so usually only the last two digits change, something the employee confirmed and I experienced myself. The app prefills last month's index, shows the digits to replace in grey, and the employee types only two digits."
+            }
+        },
+        {
+            "id": "b40",
+            "type": "heading",
+            "data": {
+                "text": "Screen states",
+                "level": 3
+            }
+        },
+        {
+            "id": "b41",
+            "type": "list",
+            "data": {
+                "items": [
+                    "Before input: Record is disabled until the number has at least as many digits as the previous index",
+                    "Typing: current index and consumption update live, and Record becomes active",
+                    "Index lower than the previous one: a warning points at the index, which turns amber; Record stays active, then asks for confirmation",
+                    "Unusually high index: the same warning and confirmation pattern",
+                    "Success: a confirmation message appears and the app moves automatically to the next subscriber"
+                ],
+                "ordered": false
+            }
+        },
+        {
+            "id": "b42",
+            "type": "text",
+            "data": {
+                "text": "Warn, don't block. A lower index is not always a typing error: sometimes last month's index was wrong. The app flags the problem but lets the employee decide, trusting his knowledge of the field.\n\nGeographic order defined by the employee. Meter numbers follow the order of subscription, not the streets: a new subscriber simply gets the next number. So the app follows the round's order as the employee defines it, on a dedicated page where he reorders subscribers by drag and drop.\n\nFinding a subscriber. A grid of numbers, a list or a search, filtered by zone and street. Each subscriber shows its status: read (green), exempt (blue), current (orange), explained by a legend above the selector.\n\nSpecial statuses. Some subscribers are exempt or no longer live in the village. A banner states the status and the primary button becomes Skip. The employee can still type an index if the meter shows consumption.\n\nProgress and corrections. A pull-up summary shows how many meters are done, for example 6 / 508, with edit and details buttons for each reading.\n\nNotes. The employee can add a note about a subscriber or a general note. Notes are sent with the readings, each linked to its subscriber, and appear in the main system.\n\nHigh-contrast mode, for reading the screen in strong sunlight."
+            }
+        },
+        {
+            "id": "b43",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "The recording screen in five states: before input, typing, warning, confirmation, success"
+                },
+                "caption": "Recording screen states"
+            }
+        },
+        {
+            "id": "b44",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "Banners for an exempt subscriber and a non-resident subscriber, with the Skip button"
+                },
+                "caption": "Special subscriber statuses"
+            }
+        },
+        {
+            "id": "b45",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "The subscriber selector as a grid of numbers, a list and a search, with the status legend"
+                },
+                "caption": "Finding a subscriber"
+            }
+        },
+        {
+            "id": "b46",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "The pull-up progress summary showing 6 of 508 readings done"
+                },
+                "caption": "Progress summary"
+            }
+        },
+        {
+            "id": "b47",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "The subscriber order page, reordered by drag and drop"
+                },
+                "caption": "Round order defined by the employee"
+            }
+        },
+        {
+            "id": "b48",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "The recording screen in high-contrast mode"
+                },
+                "caption": "High-contrast mode for strong sunlight"
+            }
+        },
+        {
+            "id": "b49",
+            "type": "heading",
+            "data": {
+                "text": "Navigation and supporting screens",
+                "level": 3
+            }
+        },
+        {
+            "id": "b50",
+            "type": "text",
+            "data": {
+                "text": "A side menu gathers everything that is not part of the recording loop, so the main screen stays focused on one task."
+            }
+        },
+        {
+            "id": "b51",
+            "type": "mindmap",
+            "data": {
+                "root": {
+                    "label": "Aman app",
+                    "children": [
+                        {
+                            "label": "Home",
+                            "children": [
+                                {
+                                    "label": "Cycle progress ring"
+                                },
+                                {
+                                    "label": "Network status and last sync"
+                                },
+                                {
+                                    "label": "Continue recording"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Recording",
+                            "children": [
+                                {
+                                    "label": "Keypad and index"
+                                },
+                                {
+                                    "label": "Subscriber selector"
+                                },
+                                {
+                                    "label": "Notes"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Summary",
+                            "children": [
+                                {
+                                    "label": "Progress of the cycle"
+                                },
+                                {
+                                    "label": "Edit or details per reading"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Subscribers",
+                            "children": [
+                                {
+                                    "label": "Map"
+                                },
+                                {
+                                    "label": "Order"
+                                },
+                                {
+                                    "label": "List"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Notes",
+                            "children": [
+                                {
+                                    "label": "Searchable and editable"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Sync",
+                            "children": [
+                                {
+                                    "label": "Sync now"
+                                },
+                                {
+                                    "label": "Refresh data from the server"
+                                },
+                                {
+                                    "label": "Readings waiting for sync"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Data export",
+                            "children": [
+                                {
+                                    "label": "Excel"
+                                },
+                                {
+                                    "label": "JSON"
+                                },
+                                {
+                                    "label": "CSV"
+                                }
+                            ]
+                        },
+                        {
+                            "label": "Settings",
+                            "children": [
+                                {
+                                    "label": "Offline mode"
+                                },
+                                {
+                                    "label": "Sounds and vibration"
+                                },
+                                {
+                                    "label": "Dark mode and high contrast"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "id": "b52",
+            "type": "list",
+            "data": {
+                "items": [
+                    "Home: a welcome message, a ring showing the cycle's progress, today's, remaining and unsynced readings, the network status with the last sync time, shortcuts, and a large Continue recording button that names the next subscriber",
+                    "Sync: the network status and last sync time, a Sync now button disabled while offline with the reason shown, a refresh from the server, and the list of readings waiting for sync",
+                    "Subscriber map: pins coloured by status with a legend, landmarks such as the school, zone and street filters, search, and a card to start recording the selected subscriber",
+                    "Notes: all notes in one place, searchable and editable, for example meter installed upside down",
+                    "Data export: a local copy of the recorded data in Excel, JSON or CSV, as a backup in case of errors",
+                    "Settings: offline mode by default, sounds, vibration, dark mode and high contrast"
+                ],
+                "ordered": false
+            }
+        },
+        {
+            "id": "b53",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "Home screen with the cycle progress ring and the Continue recording button"
+                },
+                "caption": "Home"
+            }
+        },
+        {
+            "id": "b54",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "Sync screen with readings waiting for sync and the network status"
+                },
+                "caption": "Sync"
+            }
+        },
+        {
+            "id": "b55",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "Subscriber map with pins coloured by status"
+                },
+                "caption": "Subscriber map"
+            }
+        },
+        {
+            "id": "b56",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "Side menu, summary, notes and settings screens side by side"
+                },
+                "caption": "Supporting screens"
+            }
+        },
+        {
+            "id": "b57",
+            "type": "heading",
+            "data": {
+                "text": "Colour system",
+                "level": 3
+            }
+        },
+        {
+            "id": "b58",
+            "type": "text",
+            "data": {
+                "text": "Each colour has one role per type of element, so the employee can read the interface at a glance, even in the sun."
+            }
+        },
+        {
+            "id": "b59",
+            "type": "list",
+            "data": {
+                "items": [
+                    "Orange filled button: primary action (Record, Confirm, Save in dialogs)",
+                    "Blue text button and input focus: control actions and the field being edited",
+                    "Blue status: exempt subscriber",
+                    "Green status: reading done",
+                    "Grey status: not recorded yet",
+                    "Amber message and index: warning (index lower than the previous one, unusually high index)",
+                    "Red message and field: error (wrong login code)"
+                ],
+                "ordered": false
+            }
+        },
+        {
+            "id": "b60",
+            "type": "text",
+            "data": {
+                "text": "The same colour can appear on different types of element without confusion: a blue text button in the header and a blue status in the subscriber selector never compete for the same meaning."
+            }
+        },
+        {
+            "id": "b61",
+            "type": "heading",
+            "data": {
+                "text": "Solution",
+                "level": 2
+            }
+        },
+        {
+            "id": "b62",
+            "type": "text",
+            "data": {
+                "text": "A React Progressive Web App that works online and offline, connected to the association's existing PHP system."
+            }
+        },
+        {
+            "id": "b63",
+            "type": "list",
+            "data": {
+                "items": [
+                    "Record readings: enter each meter index in a few taps",
+                    "Subscriber data from the main system: name, address, meter number and previous readings, loaded before the round",
+                    "Automatic navigation: after saving, the app moves to the next subscriber in house order",
+                    "Offline mode: readings are stored on the phone and sent automatically a few seconds after each entry, when the app opens, when the network returns and every 5 minutes, or only on demand in manual mode; after a failure, the app waits longer and longer before retrying, from 30 s up to 15 min"
+                ],
+                "ordered": false
+            }
+        },
+        {
+            "id": "b64",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "Final screens of the app in phone mockups"
+                },
+                "caption": "The final app"
+            }
+        },
+        {
+            "id": "b65",
+            "type": "heading",
+            "data": {
+                "text": "Engineering",
+                "level": 3
+            }
+        },
+        {
+            "id": "b66",
+            "type": "text",
+            "data": {
+                "text": "The app plugs into the association's existing database without changing how the office software works."
+            }
+        },
+        {
+            "id": "b67",
+            "type": "list",
+            "data": {
+                "items": [
+                    "One adapter for the legacy database: a single PHP file knows the existing tables, while the app and the API speak a clean, stable JSON format; when the main system is redesigned, only that file changes, a first step towards offering Aman to other organizations",
+                    "Offline first: data lives on the phone (IndexedDB) and the app shell is cached by a service worker, so the app opens without network",
+                    "No duplicates, no lost readings: each reading gets a unique ID on the phone, so an interrupted sync that is resent never creates duplicates, and readings from a month that has since been closed stay on the phone instead of going to the wrong month",
+                    "Last change wins, without trusting the phone's clock: every reading is kept in a history table and the phone only sends how old each reading is, so a wrong clock cannot overwrite a newer office correction",
+                    "Security: hashed access code, random token stored hashed and revocable, failed-login limits per device and overall, HTTPS, CORS limited to the app, prepared SQL statements, server-side validation; personal data such as ID card numbers, phone numbers and amounts is never sent to the phone"
+                ],
+                "ordered": false
+            }
+        },
+        {
+            "id": "b68",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "Architecture diagram: the phone app, the API and the association's existing database"
+                },
+                "caption": "Architecture"
+            }
+        },
+        {
+            "id": "b69",
+            "type": "heading",
+            "data": {
+                "text": "Testing and iterations",
+                "level": 2
+            }
+        },
+        {
+            "id": "b70",
+            "type": "text",
+            "data": {
+                "text": "I tested the app three times with the employee, widening the scope each time."
+            }
+        },
+        {
+            "id": "b71",
+            "type": "list",
+            "data": {
+                "items": [
+                    "Low-fi prototype, in person: the recording screen only, to check the core task; I watched him use it, and the interaction worked and the flow was usable",
+                    "High-fi prototype, remote: I sent him the full Figma prototype to try every feature; he asked for messages showing each subscriber's status, such as an exempt subscriber, so I added a status banner on the recording screen",
+                    "Developed app: he asked to be able to turn the sounds off, because he sometimes wears earphones during the round, so I added a sound setting, with vibration as an alternative form of feedback"
+                ],
+                "ordered": true
+            }
+        },
+        {
+            "id": "b72",
+            "type": "heading",
+            "data": {
+                "text": "Changes after testing",
+                "level": 3
+            }
+        },
+        {
+            "id": "b73",
+            "type": "list",
+            "data": {
+                "items": [
+                    "From one subscriber at a time with no switching, to previous and next buttons plus a subscriber number selector: explicit control for the employee, in addition to the automatic move to the next subscriber",
+                    "From only the index being typed, to the previous index and calculated consumption shown above the keypad: he sees the subscriber's consumption before saving, where it stays visible"
+                ],
+                "ordered": false
+            }
+        },
+        {
+            "id": "b74",
+            "type": "text",
+            "data": {
+                "text": "I then developed this new version in React."
+            }
+        },
+        {
+            "id": "b75",
+            "type": "image",
+            "data": {
+                "image": {
+                    "publicId": "",
+                    "alt": "The tested version of the recording screen next to the new version"
+                },
+                "caption": "Tested version and new version"
+            }
+        },
+        {
+            "id": "b76",
+            "type": "heading",
+            "data": {
+                "text": "Results",
+                "level": 2
+            }
+        },
+        {
+            "id": "b77",
+            "type": "text",
+            "data": {
+                "text": "Version 1 is built and published as a demo with fictional data. The next step is a pilot on real rounds, with the paper register kept in parallel during the first month, to measure time and entry errors against the paper method.\n\nWith the app, re-entry at the office disappears: readings go straight to the main system. On paper, it took about one hour per cycle, according to the employee."
+            }
+        },
+        {
+            "id": "b78",
+            "type": "list",
+            "data": {
+                "items": [
+                    "Bill calculation checked against real bills: 2,463 of 2,476 identical (99.5%); the others look like manual corrections",
+                    "Automated tests: 52 on the app, 38 on the API, all passing",
+                    "Lighthouse on the login screen: performance 82 on mobile and 100 on desktop, accessibility 95, best practices 100",
+                    "Offline behaviour tested: server cut during entry, automatic resend when the network returns, month change"
+                ],
+                "ordered": false
+            }
+        },
+        {
+            "id": "b79",
+            "type": "heading",
+            "data": {
+                "text": "What I learned",
+                "level": 2
+            }
+        },
+        {
+            "id": "b80",
+            "type": "text",
+            "data": {
+                "text": "Designing for a context matters as much as designing for a person: here the network, the sun and the terrain shaped the interface."
+            }
+        }
+    ]
+}
